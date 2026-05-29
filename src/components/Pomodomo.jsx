@@ -58,61 +58,83 @@ const Pomodomo = () => {
     }
   };
   return (
-    <div>
-      <div className="h-full w-full bg-yellow-800 font-cursive rounded-md flex flex-col gap-10 items-center justify-start p-5">
-        <div className="flex flex-col items-center justify-center gap-16">
-          <h1 className="uppercase text-white text-6xl font-bold">
-            <span className="text-cyan-600 font-light">pomo</span>do
-            <span className="text-white font-bold">ro</span>{" "}
-            <span className="text-green-500 font-light">timer</span>
+    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-5">
+      <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-3xl p-10 shadow-2xl w-[450px]">
+        {/* Logo */}
+        <div className="text-center mb-10">
+          <h1 className="text-5xl font-bold text-white tracking-wider">
+            Pomo<span className="text-cyan-400">Flow</span>
           </h1>
-          <div className="flex flex-col gap-8 items-center justify-center">
-            <h2
-              className={`text-6xl font-digital ${time <= 300 ? "text-red-600" : time <= 900 ? " text-orange-400" : time <= 1500 ? "text-green-500" : "text-white"}`}
-            >
-              {m} :
-              <span
-                className={
-                  time <= 5
-                    ? "text-red-600"
-                    : time <= 10
-                      ? "text-orange-400"
-                      : "text-cyan-500"
-                }
+          <p className="text-gray-300 mt-2">Stay focused. Stay productive.</p>
+        </div>
+
+        {/* Timer Circle */}
+        <div className="flex justify-center mb-10">
+          <div className="relative w-64 h-64 rounded-full border-[12px] border-cyan-400 flex items-center justify-center shadow-[0_0_40px_rgba(34,211,238,0.5)]">
+            <div className="text-center">
+              <h2
+                className={`text-7xl font-bold ${
+                  time <= 300
+                    ? "text-red-500"
+                    : time <= 900
+                      ? "text-yellow-400"
+                      : "text-green-400"
+                }`}
               >
-                {s}
-              </span>
-            </h2>
-            <button
-              onClick={handleStartPause}
-              className="uppercase font-bold py-1 px-5 text-xl rounded-md bg-gray-600 text-white hover:bg-cyan-500 hover:text-black"
-            >
-              {isActive ? "Stop" : "Start"}
-            </button>
+                {m}:{s}
+              </h2>
+
+              <p className="text-gray-300 uppercase tracking-widest mt-2">
+                Focus Time
+              </p>
+            </div>
           </div>
         </div>
-        <div className="flex gap-5">
+
+        {/* Start Button */}
+        <div className="flex justify-center mb-8">
           <button
-            onClick={() => handleWorkMode("work")}
-            className="shadow-xl hover:shadow-green-500/50 border-2 border-white rounded-md py-1 px-3 text-white text-xl font-bold hover:bg-green-500 hover:text-black"
+            onClick={handleStartPause}
+            className={`px-10 py-3 rounded-full font-bold text-lg transition-all duration-300 ${
+              isActive
+                ? "bg-red-500 hover:bg-red-600"
+                : "bg-cyan-500 hover:bg-cyan-600"
+            } text-white shadow-lg`}
           >
-            Work Mode
-          </button>
-          <button
-            onClick={() => handleWorkMode("longBreak")}
-            className="shadow-xl hover:shadow-orange-500/50 border-2 border-white rounded-md py-1 px-3 text-white text-xl font-bold hover:bg-orange-500 hover:text-black"
-          >
-            Long Break
-          </button>
-          <button
-            onClick={() => handleWorkMode("shortBreak")}
-            className="shadow-xl hover:shadow-red-500/50 border-2 border-white rounded-md py-1 px-3 text-white text-xl font-bold hover:bg-red-500 hover:text-black"
-          >
-            Short Break
+            {isActive ? "Pause" : "Start"}
           </button>
         </div>
+
+        {/* Modes */}
+        <div className="grid grid-cols-3 gap-4">
+          <button
+            onClick={() => handleWorkMode("work")}
+            className="bg-green-500/20 border border-green-400 text-green-300 py-3 rounded-xl hover:bg-green-500 hover:text-white transition"
+          >
+            💻 Work
+          </button>
+
+          <button
+            onClick={() => handleWorkMode("shortBreak")}
+            className="bg-orange-500/20 border border-orange-400 text-orange-300 py-3 rounded-xl hover:bg-orange-500 hover:text-white transition"
+          >
+            ☕ Short
+          </button>
+
+          <button
+            onClick={() => handleWorkMode("longBreak")}
+            className="bg-pink-500/20 border border-pink-400 text-pink-300 py-3 rounded-xl hover:bg-pink-500 hover:text-white transition"
+          >
+            🌴 Long
+          </button>
+        </div>
+
+        {/* Footer */}
+        <div className="text-center mt-8 text-gray-400 text-sm">
+          One Pomodoro at a Time 🚀
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 
